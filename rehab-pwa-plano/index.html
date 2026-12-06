@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0d12">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="COD test">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="description" content="Estímulos visuales reactivos (número + color de mano) para rehabilitación, equilibrio y agilidad.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<title>COD test</title>
+<style>
+:root{--bg:#f3f4f7;--fg:#10131a;--card:#fff;--bd:#cfd4de;--mut:#586074;--ac:#0a58ff;--red:#e10600;--blue:#0044ff;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b0d12;--fg:#fff;--card:#171b24;--bd:#2c3340;--mut:#9aa4b8;--ac:#ffd60a}}
+:root[data-theme="dark"]{--bg:#0b0d12;--fg:#fff;--card:#171b24;--bd:#2c3340;--mut:#9aa4b8;--ac:#ffd60a}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--fg);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden}
+button{font:inherit;color:inherit;cursor:pointer;border:2px solid var(--bd);background:var(--card);border-radius:14px;padding:12px 14px;font-weight:700;min-height:48px;touch-action:manipulation}
+button:active{transform:scale(.97)}
+.scr{position:fixed;inset:0;display:none;flex-direction:column}
+.scr.on{display:flex}
+.legend{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;padding:8px 12px;background:#000;color:#fff;font-weight:700;font-size:clamp(13px,3.4vmin,20px);padding-top:max(8px,env(safe-area-inset-top,0px))}
+.legend button{min-height:36px;padding:4px 12px;background:#222;border-color:#555;color:#fff;border-radius:10px}
+/* config */
+#cfg .body{flex:1;overflow:auto;padding:14px;max-width:680px;width:100%;margin:0 auto}
+h1{font-size:22px;margin:4px 0 14px;font-weight:900}
+.card{background:var(--card);border:2px solid var(--bd);border-radius:18px;padding:14px;margin-bottom:12px}
+.card h2{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin:0 0 10px}
+.seg{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.seg button{flex:1;min-width:90px}
+.seg button.sel,.tg.sel{background:var(--ac);color:#fff;border-color:var(--ac)}
+:root[data-theme="dark"] .sel,@media (prefers-color-scheme:dark){}
+.row{display:flex;align-items:center;gap:10px}
+.row input[type=range]{flex:1;height:36px;accent-color:var(--ac)}
+.val{font-size:30px;font-weight:900;min-width:96px;text-align:center}
+.step{width:56px;font-size:26px}
+.tgs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.cta{padding:12px 14px calc(12px + env(safe-area-inset-bottom,0px));background:var(--bg);border-top:2px solid var(--bd)}
+.big{width:100%;max-width:680px;display:block;margin:0 auto;background:#12a150;border-color:#12a150;color:#fff;font-size:26px;font-weight:900;padding:16px;border-radius:18px}
+.sw{display:inline-block;width:14px;height:14px;border-radius:50%;vertical-align:-1px;margin-right:4px}
+/* active */
+#act{transition:none}
+#act .mid{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:0;color:#fff;text-align:center}
+#num{font-family:"Arial Black",Impact,system-ui,sans-serif;font-weight:900;line-height:.85;font-size:min(58vmin,62vh);text-shadow:0 .02em 0 rgba(0,0,0,.25)}
+#lab{font-weight:900;font-size:clamp(22px,7vmin,64px);letter-spacing:.04em;margin-top:2vmin;background:rgba(0,0,0,.28);padding:.2em .7em;border-radius:.4em}
+#tmr{align-self:center;margin-top:8px;color:#fff;background:rgba(0,0,0,.45);font-weight:900;font-variant-numeric:tabular-nums;font-size:clamp(24px,7vmin,56px);padding:.1em .6em;border-radius:.4em}
+.bar{position:absolute;left:0;right:0;bottom:0;height:8px;background:rgba(0,0,0,.3)}
+.bar i{display:block;height:100%;width:0;background:#fff}
+.ctl{position:absolute;bottom:calc(16px + env(safe-area-inset-bottom,0px));display:flex;gap:8px;align-items:center}
+.ctl button{background:rgba(0,0,0,.55);border-color:rgba(255,255,255,.5);color:#fff;min-height:56px;font-size:18px}
+#cL{left:14px}#cR{right:14px;color:#fff;font-weight:900;font-size:20px;background:rgba(0,0,0,.4);padding:10px 14px;border-radius:14px}
+#cM{left:50%;transform:translateX(-50%)}
+#cM button{font-size:22px;padding:14px 28px}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.88);display:none;flex-direction:column;gap:14px;align-items:center;justify-content:center;color:#fff;z-index:5;padding:20px;text-align:center}
+.ov.on{display:flex}
+.ov h2{font-size:clamp(34px,9vmin,72px);margin:0;font-weight:900}
+.ov button{min-width:min(80vw,320px);font-size:22px;padding:16px;background:#222;color:#fff;border-color:#666}
+.ov .p{background:#12a150;border-color:#12a150}
+#cdn{font-family:"Arial Black",Impact,sans-serif;font-size:min(60vmin,60vh);font-weight:900;line-height:1}
+#end{background:#0b0d12;color:#fff;align-items:center;justify-content:center;gap:14px;text-align:center;padding:20px}
+#end h1{font-size:clamp(36px,10vmin,80px);margin:0}
+#tot{font-size:clamp(60px,20vmin,160px);font-weight:900;line-height:1;color:#ffd60a}
+#end button{min-width:min(80vw,340px);font-size:22px;padding:16px;background:#222;color:#fff;border-color:#666}
+</style>
+</head>
+<body>
+
+<!-- CONFIG -->
+<section class="scr on" id="cfg">
+  <div class="legend"><span class="lg"></span><button class="swap" title="Invertir colores">⇄ Invertir</button></div>
+  <div class="body">
+    <h1>Estímulos reactivos</h1>
+
+    <div class="card"><h2>Colores y manos</h2>
+      <div class="seg" data-k="rc">
+        <button data-v="red"><span class="sw" style="background:#e10600"></span>Rojo = Derecha · Azul = Izquierda</button>
+        <button data-v="blue"><span class="sw" style="background:#0044ff"></span>Azul = Derecha · Rojo = Izquierda</button>
+      </div>
+      <div class="seg" data-k="hands">
+        <button data-v="both">Ambas manos</button>
+        <button data-v="red">Solo rojo</button>
+        <button data-v="blue">Solo azul</button>
+      </div>
+    </div>
+
+    <div class="card"><h2>Avance de estímulos</h2>
+      <div class="seg" data-k="mode">
+        <button data-v="auto">Automático (tiempo)</button>
+        <button data-v="tap">Manual / al tocar</button>
+      </div>
+      <div class="row" id="ivrow">
+        <button class="step" data-iv="-0.1">−</button>
+        <div class="val" id="ivv">2.0 s</div>
+        <button class="step" data-iv="0.1">+</button>
+        <input type="range" id="ivr" min="0.8" max="10" step="0.1">
+      </div>
+    </div>
+
+    <div class="card"><h2>Duración de la serie</h2>
+      <div class="seg" data-k="dur">
+        <button data-v="time">Por tiempo</button>
+        <button data-v="reps">Repeticiones</button>
+        <button data-v="free">Libre</button>
+      </div>
+      <div class="seg" id="timeopt" data-k="time">
+        <button data-v="30">30.0 s</button><button data-v="45">45.0 s</button><button data-v="60">60.0 s</button><button data-v="90">90.0 s</button>
+      </div>
+      <div class="seg" id="repsopt" data-k="reps">
+        <button data-v="10">10</button><button data-v="15">15</button><button data-v="20">20</button><button data-v="30">30</button>
+      </div>
+    </div>
+
+    <div class="card"><h2>Opciones</h2>
+      <div class="tgs">
+        <button class="tg" data-t="nr">No repetir igual</button>
+        <button class="tg" data-t="cd">Cuenta atrás 3-2-1</button>
+        <button class="tg" data-t="snd">Sonido</button>
+        
+      </div>
+    </div>
+  </div>
+  <div class="cta"><button class="big" id="go">▶ INICIAR</button></div>
+</section>
+
+<!-- COUNTDOWN -->
+<section class="scr" id="cdscr" style="background:#0b0d12;color:#fff;align-items:center;justify-content:center">
+  <div style="font-size:clamp(24px,6vmin,48px);font-weight:900">PREPÁRATE</div>
+  <div id="cdn">3</div>
+  <button id="cdx" style="background:#222;color:#fff;border-color:#666">Cancelar</button>
+</section>
+
+<!-- ACTIVE -->
+<section class="scr" id="act">
+  <div class="legend"><span class="lg"></span><button class="swap">⇄</button></div>
+  <div id="tmr">0.0 s</div>
+  <div class="mid"><div id="num">1</div><div id="lab">MANO DERECHA</div></div>
+  <div class="ctl" id="cL"><button id="pause">⏸ Pausa</button></div>
+  <div class="ctl" id="cM"><button id="next">SIGUIENTE ▶</button></div>
+  <div class="ctl" id="cR"><span id="cnt">0</span></div>
+  <div class="bar"><i id="pb"></i></div>
+</section>
+
+<!-- PAUSE -->
+<div class="ov" id="pov"><h2>PAUSA</h2><button class="p" id="res">▶ Reanudar</button><button id="stp">■ Detener</button></div>
+
+<!-- END -->
+<section class="scr" id="end">
+  <h1>FIN DE SERIE</h1>
+  <div id="tot">0</div>
+  <div style="font-size:clamp(18px,4vmin,30px);font-weight:700">estímulos realizados</div>
+  <div id="tt" style="font-size:clamp(22px,6vmin,44px);font-weight:900;font-variant-numeric:tabular-nums"></div>
+  <button class="p" id="rep" style="background:#12a150;border-color:#12a150">↻ Repetir serie</button>
+  <button id="back">⚙ Volver a configurar</button>
+</section>
+
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const D={rc:'red',hands:'both',mode:'auto',iv:2,dur:'time',time:45,reps:15,nr:true,cd:true,snd:true};
+let C={...D};
+try{Object.assign(C,JSON.parse(localStorage.getItem('rehab-cfg')||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem('rehab-cfg',JSON.stringify(C))}catch(e){}};
+const NAMES=['','Uno','Dos','Tres','Cuatro'];
+const rightIs=c=>c===C.rc;
+const handName=c=>rightIs(c)?'MANO DERECHA':'MANO IZQUIERDA';
+const COL={red:'#e10600',blue:'#0044ff'};
+
+function render(){
+  $$('.seg[data-k]').forEach(g=>{const k=g.dataset.k;g.querySelectorAll('button').forEach(b=>b.classList.toggle('sel',String(C[k])===b.dataset.v))});
+  $$('.tg').forEach(b=>b.classList.toggle('sel',!!C[b.dataset.t]));
+  $('#ivv').textContent=C.iv.toFixed(1)+' s'; $('#ivr').value=C.iv;
+  $('#ivrow').style.display=C.mode==='auto'?'flex':'none';
+  $('#timeopt').style.display=C.dur==='time'?'flex':'none';
+  $('#repsopt').style.display=C.dur==='reps'?'flex':'none';
+  const l=C.rc==='red'?'🔴 Rojo = Mano Derecha &nbsp;|&nbsp; 🔵 Azul = Mano Izquierda':'🔵 Azul = Mano Derecha &nbsp;|&nbsp; 🔴 Rojo = Mano Izquierda';
+  $$('.lg').forEach(e=>e.innerHTML=l);
+  if(S.cur) paint();
+}
+$$('.seg[data-k]').forEach(g=>g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  const k=g.dataset.k,v=b.dataset.v;C[k]=(k==='time'||k==='reps')?+v:v;save();render()}));
+$$('.tg').forEach(b=>b.addEventListener('click',()=>{C[b.dataset.t]=!C[b.dataset.t];save();render()}));
+const setIv=v=>{C.iv=Math.min(10,Math.max(.8,Math.round(v*10)/10));save();render()};
+$$('[data-iv]').forEach(b=>b.addEventListener('click',()=>setIv(C.iv+ +b.dataset.iv)));
+$('#ivr').addEventListener('input',e=>setIv(+e.target.value));
+$$('.swap').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();C.rc=C.rc==='red'?'blue':'red';save();render()}));
+
+/* audio */
+let ac;
+function beep(f,d=.18,type='sine',v=.35){ if(!C.snd)return;
+  try{ac=ac||new(window.AudioContext||window.webkitAudioContext)(); if(ac.state==='suspended')ac.resume();
+  const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;o.type=type;o.frequency.value=f;
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.01);g.gain.exponentialRampToValueAtTime(.001,t+d);
+  o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d+.02)}catch(e){} }
+
+
+/* wake lock */
+let wl=null;
+async function lock(){try{if('wakeLock' in navigator&&!wl){wl=await navigator.wakeLock.request('screen');wl.addEventListener('release',()=>wl=null)}}catch(e){}}
+function unlock(){try{wl&&wl.release()}catch(e){}wl=null}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&S.running)lock()});
+
+/* session */
+const S={running:false,paused:false,cur:null,prev:null,count:0,el:0,se:0,last:0,tm:null,cdt:null};
+const fmt=ms=>(ms/1000).toFixed(1)+' s';
+const tstr=()=>fmt(C.dur==='time'?Math.min(S.el,C.time*1000):S.el)+(C.dur==='time'?' / '+C.time.toFixed(1)+' s':'');
+function show(id){$$('.scr').forEach(s=>s.classList.toggle('on',s.id===id))}
+function pick(){
+  const cols=C.hands==='both'?['red','blue']:[C.hands];
+  const all=[];for(let n=1;n<=4;n++)cols.forEach(c=>all.push({n,c}));
+  let o=all.filter(x=>!(C.nr&&S.prev&&x.n===S.prev.n&&x.c===S.prev.c));
+  if(!o.length)o=all; return o[Math.floor(Math.random()*o.length)];
+}
+function paint(){
+  $('#act').style.background=COL[S.cur.c];
+  $('#num').textContent=S.cur.n; $('#lab').textContent=handName(S.cur.c);
+}
+function nextStim(){
+  if(C.dur==='reps'&&S.count>=C.reps)return end();
+  S.prev=S.cur;S.cur=pick();S.count++;S.se=0;paint();
+  $('#cnt').textContent=C.dur==='reps'?S.count+' / '+C.reps:S.count;
+  beep(S.cur.c==='red'?880:523,.2,'square',.22);
+}
+function start(){
+  try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume()}catch(e){}
+  Object.assign(S,{running:true,paused:false,cur:null,prev:null,count:0,el:0,se:0});
+  lock();
+  if(C.cd){show('cdscr');let n=3;const tick=()=>{ $('#cdn').textContent=n;beep(660,.15);
+      S.cdt=setTimeout(()=>{n--;n>0?tick():begin()},1000)};tick()}
+  else begin();
+}
+function begin(){
+  show('act');$('#cM').style.display=C.mode==='tap'?'flex':'none';
+  beep(1046,.35);S.last=performance.now();$('#tmr').textContent=tstr();nextStim();
+  clearInterval(S.tm);S.tm=setInterval(loop,50);
+}
+function loop(){
+  const now=performance.now(),dt=now-S.last;S.last=now;
+  if(S.paused)return;
+  S.el+=dt;S.se+=dt;$('#tmr').textContent=tstr();
+  if(C.dur==='time'){$('#pb').style.width=Math.min(100,S.el/(C.time*10))+'%';if(S.el>=C.time*1000)return end()}
+  else if(C.dur==='reps'){$('#pb').style.width=Math.min(100,(S.count-1+S.se/(C.mode==='auto'?C.iv*1000:1e9))/C.reps*100)+'%'}
+  else $('#pb').style.width='0';
+  if(C.mode==='auto'&&S.se>=C.iv*1000)nextStim();
+}
+function end(){
+  clearInterval(S.tm);clearTimeout(S.cdt);S.running=false;unlock();
+  $('#tot').textContent=S.count;$('#tt').textContent='Tiempo total: '+fmt(C.dur==='time'?Math.min(S.el,C.time*1000):S.el);show('end');beep(1046,.5);setTimeout(()=>beep(784,.6),180);
+  S.cur=null;
+}
+function stop(){clearInterval(S.tm);clearTimeout(S.cdt);S.running=false;S.paused=false;S.cur=null;unlock();
+  $('#pov').classList.remove('on');show('cfg')}
+function pause(p){S.paused=p;S.last=performance.now();$('#pov').classList.toggle('on',p)}
+
+$('#go').onclick=start; $('#rep').onclick=start; $('#back').onclick=stop;
+$('#cdx').onclick=stop; $('#stp').onclick=stop;
+$('#pause').onclick=e=>{e.stopPropagation();pause(true)};
+$('#res').onclick=()=>pause(false);
+$('#next').onclick=e=>{e.stopPropagation();if(!S.paused)nextStim()};
+$('#act').addEventListener('click',e=>{if(C.mode==='tap'&&!S.paused&&!e.target.closest('button'))nextStim()});
+document.addEventListener('keydown',e=>{if(!S.running||!S.cur)return;
+  if(e.code==='Space'||e.code==='ArrowRight'){if(C.mode==='tap'&&!S.paused)nextStim();e.preventDefault()}
+  if(e.code==='Escape')pause(!S.paused)});
+
+if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')){
+  window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+}
+render();
+</script>
+</body>
+</html>
