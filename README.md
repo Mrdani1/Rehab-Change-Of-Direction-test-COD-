@@ -1,4 +1,4 @@
-# Estímulos Reactivos · Rehabilitación
+# COD test
 
 PWA minimalista para ejercicios de alcance, equilibrio, apoyo monopodal y agilidad.
 Muestra un número (1–4) gigante sobre fondo rojo o azul según la mano asignada, con pitidos al cambiar de estímulo.
