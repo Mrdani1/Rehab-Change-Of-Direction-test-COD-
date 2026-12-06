@@ -1,7 +1,7 @@
 {
   "name": "COD test",
   "short_name": "COD test",
-  "description": "Estímulos visuales reactivos (número + color de mano) para rehabilitación, equilibrio y agilidad.",
+  "description": "Estímulos visuales reactivos (flecha + color de mano) para rehabilitación, equilibrio y agilidad.",
   "lang": "es",
   "start_url": "./",
   "scope": "./",

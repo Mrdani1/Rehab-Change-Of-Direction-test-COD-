@@ -1,5 +1,5 @@
 // Service worker: cache-first para uso sin conexión. Sube la versión al actualizar la app.
-const CACHE = 'estimulos-v4';
+const CACHE = 'estimulos-v5';
 const FILES = ['./', 'index.html', 'manifest.webmanifest', 'favicon.ico',
   'icon-192.png', 'icon-512.png', 'maskable-192.png',
   'maskable-512.png', 'apple-touch-icon.png', 'favicon-32.png'];

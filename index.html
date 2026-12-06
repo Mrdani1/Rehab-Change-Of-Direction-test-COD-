@@ -8,7 +8,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="COD test">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="description" content="Estímulos visuales reactivos (número + color de mano) para rehabilitación, equilibrio y agilidad.">
+<meta name="description" content="Estímulos visuales reactivos (flecha + color de mano) para rehabilitación, equilibrio y agilidad.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
@@ -52,6 +52,7 @@ input{-webkit-user-select:text;user-select:text}
 #act{transition:none}
 #act .mid{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:0;color:#fff;text-align:center}
 #num{font-family:"Arial Black",Impact,system-ui,sans-serif;font-weight:900;line-height:.85;font-size:min(58vmin,62vh);text-shadow:0 .02em 0 rgba(0,0,0,.25)}
+#num svg{display:block;width:min(58vmin,56vh);height:min(58vmin,56vh);fill:#fff;filter:drop-shadow(0 .6vmin 0 rgba(0,0,0,.28))}
 #lab{font-weight:900;font-size:clamp(22px,7vmin,64px);letter-spacing:.04em;margin-top:2vmin;background:rgba(0,0,0,.28);padding:.2em .7em;border-radius:.4em}
 #tmr{align-self:center;margin-top:8px;color:#fff;background:rgba(0,0,0,.45);font-weight:900;font-variant-numeric:tabular-nums;font-size:clamp(24px,7vmin,56px);padding:.1em .6em;border-radius:.4em}
 .bar{position:absolute;left:0;right:0;bottom:0;height:8px;background:rgba(0,0,0,.3)}
@@ -138,7 +139,7 @@ input{-webkit-user-select:text;user-select:text}
 <section class="scr" id="act">
   <div class="legend"><span class="lg"></span><button class="swap">⇄</button></div>
   <div id="tmr">0.0 s</div>
-  <div class="mid"><div id="num">1</div><div id="lab">MANO DERECHA</div></div>
+  <div class="mid"><div id="num"></div><div id="lab">MANO DERECHA</div></div>
   <div class="ctl" id="cL"><button id="pause">⏸ Pausa</button></div>
   <div class="ctl" id="cM"><button id="next">SIGUIENTE ▶</button></div>
   <div class="ctl" id="cR"><span id="cnt">0</span></div>
@@ -223,9 +224,11 @@ function pick(){
   let o=all.filter(x=>!(C.nr&&S.prev&&x.n===S.prev.n&&x.c===S.prev.c));
   if(!o.length)o=all; return o[Math.floor(Math.random()*o.length)];
 }
+const ROT={1:0,2:180,3:-90,4:90},DIR={1:'Arriba',2:'Abajo',3:'Izquierda',4:'Derecha'};
+const arrow=n=>`<svg viewBox="0 0 100 100" role="img" aria-label="${DIR[n]}" style="transform:rotate(${ROT[n]}deg)"><polygon points="50,4 96,50 68,50 68,96 32,96 32,50 4,50"/></svg>`;
 function paint(){
   $('#act').style.background=COL[S.cur.c];
-  $('#num').textContent=S.cur.n; $('#lab').textContent=handName(S.cur.c);
+  $('#num').innerHTML=arrow(S.cur.n); $('#lab').textContent=handName(S.cur.c);
 }
 function nextStim(){
   if(C.dur==='reps'&&S.count>=C.reps)return end();

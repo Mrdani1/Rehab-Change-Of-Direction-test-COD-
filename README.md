@@ -1,7 +1,7 @@
 # COD test
 
 PWA minimalista para ejercicios de alcance, equilibrio, apoyo monopodal y agilidad.
-Muestra un número (1–4) gigante sobre fondo rojo o azul según la mano asignada, con pitidos al cambiar de estímulo.
+Muestra una flecha (↑ ↓ ← →) gigante sobre fondo rojo o azul según la mano asignada, con pitidos al cambiar de estímulo.
 
 ## Publicar en GitHub Pages
 1. Crea un repositorio nuevo en GitHub (por ejemplo `estimulos-rehab`).
